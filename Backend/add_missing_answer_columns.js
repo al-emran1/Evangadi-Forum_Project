@@ -1,0 +1,44 @@
+const mysql = require('mysql2/promise');
+const fs = require('fs');
+const path = require('path');
+
+(async () => {
+  try {
+    const configPath = path.resolve(__dirname, 'dbconfig.json');
+    if (!fs.existsSync(configPath)) throw new Error('dbconfig.json not found');
+    const config = JSON.parse(fs.readFileSync(configPath, 'utf8'));
+    const connection = await mysql.createConnection({
+      host: config.host,
+      user: config.user,
+      password: config.password,
+      database: config.database,
+      port: config.port,
+      multipleStatements: true
+    });
+    const expected = [
+      {name: 'answerid', def: "ADD COLUMN answerid VARCHAR(255) PRIMARY KEY FIRST"},
+      {name: 'questionid', def: "ADD COLUMN questionid VARCHAR(255) NOT NULL AFTER answerid"},
+      {name: 'userid', def: "ADD COLUMN userid INT NOT NULL AFTER questionid"},
+      {name: 'answer', def: "ADD COLUMN answer TEXT NOT NULL AFTER userid"},
+      {name: 'is_accepted', def: "ADD COLUMN is_accepted TINYINT(1) DEFAULT 0 AFTER answer"},
+      {name: 'createdAt', def: "ADD COLUMN createdAt TIMESTAMP DEFAULT CURRENT_TIMESTAMP AFTER is_accepted"},
+      {name: 'updatedAt', def: "ADD COLUMN updatedAt TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP AFTER createdAt"}
+    ];
+    const [cols] = await connection.query('SHOW FIELDS FROM answers');
+    const colNames = cols.map(x => x.Field);
+    for (const col of expected) {
+      if (!colNames.includes(col.name)) {
+        const sql = `ALTER TABLE answers ${col.def}`;
+        await connection.query(sql);
+        console.log(`✅ Added missing column: ${col.name}`);
+      } else {
+        console.log(`✅ Column exists: ${col.name}`);
+      }
+    }
+    await connection.end();
+    process.exit(0);
+  } catch (e) {
+    console.error('❌ Issue fixing columns:', e.message);
+    process.exit(1);
+  }
+})();

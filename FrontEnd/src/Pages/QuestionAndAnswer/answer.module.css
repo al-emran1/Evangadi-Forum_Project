@@ -1,0 +1,817 @@
+/* Back button styles */
+.backButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  margin: 0 0 15px 0;
+  padding: 5px 12px;
+  background-color: var(--blue-main, #1a73e8);
+  color: white;
+  text-decoration: none;
+  border-radius: 4px;
+  font-weight: 500;
+  transition: all 0.2s ease;
+  border: none;
+  cursor: pointer;
+  font-size: 12px;
+  height: 32px;
+  min-width: 120px;
+  align-self: flex-start; /* Align to the left */
+}
+
+.backButton:hover {
+  background-color: var(--blue-shade, #0d5bbc);
+  transform: translateY(-1px);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+.container {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: var(--bg-primary);
+  min-height: 100vh;
+  transition: all 0.3s ease;
+}
+
+.mainContainer {
+  display: flex;
+  flex-direction: column;
+  width: 85%;
+  max-width: 1000px;
+  padding: 30px 0;
+  background-color: var(--bg-primary);
+  transition: all 0.3s ease;
+}
+
+/* Dark mode support */
+[data-theme="dark"] .container {
+  background-color: var(--bg-primary);
+}
+
+[data-theme="dark"] .mainContainer {
+  background-color: var(--bg-primary);
+}
+
+/* Theme classes */
+.container.dark {
+  background-color: var(--bg-primary);
+}
+
+.container.light {
+  background-color: var(--bg-primary);
+}
+
+.questionHeader {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.questionContent {
+  flex: 1;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 15px;
+}
+
+.questionInfo {
+  flex: 1;
+}
+
+.questionActions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.actionButton {
+  background: none;
+  border: 1px solid var(--border-color, #ddd);
+  border-radius: 4px;
+  padding: 8px 12px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 14px;
+  color: var(--text-secondary, #666);
+}
+
+.actionButton:hover {
+  background-color: var(--bg-hover, #f5f5f5);
+  transform: translateY(-1px);
+}
+
+.deleteButton {
+  color: #dc3545;
+  border-color: #dc3545;
+}
+
+.deleteButton:hover {
+  background-color: #dc3545;
+  color: white;
+}
+
+.editButton {
+  color: #28a745;
+  border-color: #28a745;
+}
+
+.editButton:hover {
+  background-color: #28a745;
+  color: white;
+}
+
+.questionTitle {
+  font-weight: 700;
+  font-size: 26px;
+  color: var(--text-primary);
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+  hyphens: auto;
+}
+
+.questionDescription {
+  font-size: 18px;
+  line-height: 1.6;
+  padding-left: 10px;
+  border-left: 3px solid var(--blue-shade);
+  color: var(--text-primary);
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+  white-space: pre-wrap;
+}
+
+.question_date {
+  font-size: 14px;
+  color: var(--text-secondary, #666);
+  margin-top: 8px;
+}
+
+.viewCount {
+  font-size: 13px;
+  color: var(--text-tertiary, #888);
+  font-weight: 500;
+}
+
+/* Answers */
+.answerHeader {
+  font-size: 20px;
+  font-weight: 600;
+  margin: 20px 0 10px 0;
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+}
+
+.answer_holder {
+  display: flex;
+  align-items: flex-start;
+  border: 1.5px solid var(--blue-shade);
+  margin-bottom: 10px;
+  border-radius: 6px;
+  padding: 15px;
+  gap: 20px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.08);
+  background-color: var(--bg-secondary, #fafafa);
+  transition: all 0.3s ease;
+  flex-wrap: wrap;
+}
+
+.answer_holder:hover {
+  transform: scale(1.01);
+  background-color: var(--bg-hover, #f0f8ff);
+}
+
+.account_holder {
+  width: 80px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.profileName {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-primary, #333);
+}
+
+.answerContent {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.answerTextContainer {
+  flex: 1;
+}
+
+/* Voting Section */
+.votingSection {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 0;
+  border-top: 1px solid #e0e0e0;
+  margin-top: 8px;
+}
+
+.voteCount {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-secondary, #666);
+}
+
+.voteButtons {
+  display: flex;
+  gap: 8px;
+}
+
+.voteButton {
+  background: none;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  padding: 6px 10px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 14px;
+}
+
+.voteButton:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.voteButton:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.upvote {
+  color: #28a745;
+  border-color: #28a745;
+}
+
+.upvote:hover:not(:disabled) {
+  background-color: #28a745;
+  color: white;
+}
+
+.downvote {
+  color: #dc3545;
+  border-color: #dc3545;
+}
+
+.downvote:hover:not(:disabled) {
+  background-color: #dc3545;
+  color: white;
+}
+
+.voteButton.active {
+  background-color: var(--blue-main);
+  color: white;
+  border-color: var(--blue-main);
+}
+
+.upvote.active {
+  background-color: #28a745;
+  border-color: #28a745;
+}
+
+.downvote.active {
+  background-color: #dc3545;
+  border-color: #dc3545;
+}
+
+.acceptButton {
+  color: #28a745;
+  border-color: #28a745;
+}
+
+.acceptButton:hover:not(:disabled) {
+  background-color: #28a745;
+  color: white;
+}
+
+.acceptedButton {
+  background-color: #28a745;
+  color: white;
+  border-color: #28a745;
+}
+
+.acceptedAnswer {
+  border-left: 4px solid #28a745;
+  background-color: var(--bg-success, #f8fff8);
+}
+
+.acceptedAnswer .answerText {
+  color: var(--text-success, #155724);
+}
+
+.acceptedBadge {
+  background-color: #28a745;
+  color: white;
+  padding: 4px 8px;
+  border-radius: 12px;
+  font-size: 11px;
+  font-weight: 600;
+  margin-top: 5px;
+  text-align: center;
+}
+
+/* Edit Forms */
+.editForm {
+  background-color: var(--bg-secondary, #f8f9fa);
+  border: 1px solid var(--border-color, #e9ecef);
+  border-radius: 8px;
+  padding: 20px;
+  margin: 20px 0;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.editForm h3 {
+  margin: 0 0 15px 0;
+  color: var(--text-primary, #333);
+  font-size: 18px;
+}
+
+.formGroup {
+  margin-bottom: 15px;
+}
+
+.formGroup label {
+  display: block;
+  margin-bottom: 5px;
+  font-weight: 600;
+  color: var(--text-secondary, #555);
+}
+
+.formInput,
+.formTextarea,
+.formSelect {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid var(--border-color, #ddd);
+  border-radius: 4px;
+  font-size: 14px;
+  font-family: inherit;
+  transition: border-color 0.3s ease;
+  background-color: var(--bg-primary, #fff);
+  color: var(--text-primary, #333);
+}
+
+.formInput:focus,
+.formTextarea:focus,
+.formSelect:focus {
+  outline: none;
+  border-color: var(--blue-main);
+  box-shadow: 0 0 0 2px rgba(0, 123, 255, 0.25);
+}
+
+.formTextarea {
+  resize: vertical;
+  min-height: 100px;
+}
+
+.charCounter {
+  font-size: 12px;
+  color: var(--text-secondary, #666);
+  text-align: right;
+  margin-top: 5px;
+}
+
+.formActions {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+  margin-top: 20px;
+}
+
+.saveButton,
+.cancelButton {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.saveButton {
+  background-color: var(--blue-main);
+  color: white;
+}
+
+.saveButton:hover:not(:disabled) {
+  background-color: var(--blue-shade);
+  transform: translateY(-1px);
+}
+
+.saveButton:disabled {
+  background-color: #ccc;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.cancelButton {
+  background-color: #6c757d;
+  color: white;
+}
+
+.cancelButton:hover {
+  background-color: #5a6268;
+  transform: translateY(-1px);
+}
+
+.answerText {
+  font-size: 16px;
+  color: var(--text-primary);
+  margin-bottom: 5px;
+  line-height: 1.5;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+  white-space: pre-wrap;
+}
+
+.answer_date {
+  font-size: 13px;
+  color: var(--text-secondary, #777);
+}
+
+/* Pagination */
+.paginationContainer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 25px 0;
+  flex-wrap: wrap;
+}
+
+.paginationButton {
+  background-color: var(--blue-shade);
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 5px;
+  font-size: 15px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.paginationButton:hover {
+  background-color: var(--blue-main);
+}
+
+.paginationButton:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.pageInfo {
+  font-weight: 600;
+  color: var(--text-primary);
+  text-align: center;
+  margin: 5px 0;
+  flex: 1;
+}
+
+/* Form Section */
+.answerFormSection {
+  margin-top: 30px;
+}
+
+.answerFormTitle {
+  font-size: 18px;
+  text-align: center;
+  font-weight: bold;
+  margin-bottom: 8px;
+  color: var(--text-primary);
+}
+
+.questionPageLink {
+  display: block;
+  margin-bottom: 16px;
+  text-decoration: none;
+  color: var(--blue-shade);
+  font-weight: bold;
+  text-align: center;
+}
+
+.answerInput {
+  width: 100%;
+  border-radius: 5px;
+  padding: 10px 20px;
+  margin-bottom: 10px;
+  height: 120px;
+  outline: none;
+  background-color: var(--bg-secondary);
+  color: var(--text-primary);
+  border: 1.5px solid var(--blue-shade);
+  font-size: 15px;
+  resize: none;
+  transition: all 0.3s ease;
+}
+
+.answerInput:focus {
+  border: 1.5px solid var(--primary-shade);
+  background-color: var(--bg-secondary);
+  color: var(--text-primary);
+  transition: all 0.3s ease;
+}
+
+.postAnswerButton {
+  background-color: var(--blue-shade);
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 15px;
+  transition: background 0.3s ease;
+}
+
+.postAnswerButton:hover {
+  background-color: var(--blue-main);
+}
+
+/* Enhanced Responsive Design */
+@media (max-width: 1024px) {
+  .mainContainer {
+    width: 95%;
+    margin: 20px auto;
+  }
+}
+
+@media (max-width: 768px) {
+  .mainContainer {
+    width: 90%;
+    margin: 15px auto;
+    padding: 15px;
+  }
+
+  .questionTitle {
+    font-size: 22px;
+    line-height: 1.3;
+  }
+
+  .questionDescription {
+    font-size: 15px;
+    line-height: 1.5;
+  }
+
+  .answer_holder {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 15px;
+  }
+
+  .votingSection {
+    flex-direction: row;
+    justify-content: space-between;
+    width: 100%;
+  }
+
+  .voteButtons {
+    display: flex;
+    gap: 10px;
+  }
+
+  .voteButton {
+    padding: 8px 12px;
+    font-size: 14px;
+  }
+
+  .paginationContainer {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .answerText {
+    font-size: 15px;
+    line-height: 1.5;
+  }
+
+  .editForm {
+    padding: 15px;
+    margin: 15px 0;
+  }
+
+  .formActions {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .saveButton,
+  .cancelButton {
+    width: 100%;
+    padding: 12px;
+  }
+
+  .answerInput {
+    height: 100px;
+    font-size: 16px; /* Prevent zoom on iOS */
+  }
+
+  .postAnswerButton {
+    width: 100%;
+    padding: 12px;
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 568px) {
+  .mainContainer {
+    width: 95%;
+    margin: 10px auto;
+    padding: 10px;
+  }
+
+  .questionTitle {
+    font-size: 20px;
+  }
+
+  .questionDescription {
+    font-size: 14px;
+  }
+
+  .answer_holder {
+    gap: 10px;
+  }
+
+  .votingSection {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .voteButtons {
+    gap: 8px;
+  }
+
+  .voteButton {
+    padding: 6px 10px;
+    font-size: 12px;
+  }
+
+  .answerText {
+    font-size: 14px;
+  }
+
+  .editForm {
+    padding: 12px;
+    margin: 12px 0;
+  }
+
+  .formInput,
+  .formTextarea,
+  .formSelect {
+    padding: 8px;
+    font-size: 16px; /* Prevent zoom on iOS */
+  }
+
+  .answerInput {
+    height: 80px;
+    padding: 8px 12px;
+    font-size: 16px;
+  }
+
+  .postAnswerButton {
+    padding: 10px;
+    font-size: 14px;
+  }
+
+  .questionActions {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .actionButton {
+    padding: 8px 12px;
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 480px) {
+  .mainContainer {
+    width: 100%;
+    margin: 5px auto;
+    padding: 5px;
+  }
+
+  .questionTitle {
+    font-size: 18px;
+  }
+
+  .questionDescription {
+    font-size: 13px;
+  }
+
+  .answerText {
+    font-size: 13px;
+  }
+
+  .voteButton {
+    padding: 5px 8px;
+    font-size: 11px;
+  }
+
+  .editForm {
+    padding: 10px;
+  }
+
+  .formInput,
+  .formTextarea,
+  .formSelect {
+    padding: 6px;
+    font-size: 14px;
+  }
+
+  .answerInput {
+    height: 70px;
+    padding: 6px 10px;
+  }
+
+  .postAnswerButton {
+    padding: 8px;
+    font-size: 13px;
+  }
+
+  .actionButton {
+    padding: 6px 10px;
+    font-size: 11px;
+  }
+}
+
+/* ========================================
+   DARK MODE SUPPORT - CSS VARIABLES
+   ======================================== */
+
+/* Light mode defaults (inherited from root) */
+.container.light {
+  --text-primary: #1a1a1a;
+  --text-secondary: #666;
+  --text-tertiary: #888;
+  --text-success: #155724;
+  --bg-primary: #ffffff;
+  --bg-secondary: #fafafa;
+  --bg-hover: #f0f8ff;
+  --bg-success: #f8fff8;
+  --border-color: #ddd;
+}
+
+/* Dark mode overrides */
+.container.dark {
+  --text-primary: #e4e4e4;
+  --text-secondary: #b0b0b0;
+  --text-tertiary: #909090;
+  --text-success: #a8e6a8;
+  --bg-primary: #1a1a1a;
+  --bg-secondary: #2d2d2d;
+  --bg-hover: #3a3a3a;
+  --bg-success: #1e3d1e;
+  --border-color: #444;
+}
+
+/* Global dark mode support */
+[data-theme='dark'] {
+  --text-primary: #e4e4e4;
+  --text-secondary: #b0b0b0;
+  --text-tertiary: #909090;
+  --text-success: #a8e6a8;
+  --bg-primary: #1a1a1a;
+  --bg-secondary: #2d2d2d;
+  --bg-hover: #3a3a3a;
+  --bg-success: #1e3d1e;
+  --border-color: #444;
+}
+
+/* Ensure answer holder has proper visibility in dark mode */
+[data-theme='dark'] .answer_holder {
+  background-color: var(--bg-secondary);
+  border-color: var(--blue-shade);
+}
+
+[data-theme='dark'] .answer_holder:hover {
+  background-color: var(--bg-hover);
+}
+
+[data-theme='dark'] .editForm {
+  background-color: var(--bg-secondary);
+  border-color: var(--border-color);
+}
+
+[data-theme='dark'] .acceptedAnswer {
+  background-color: var(--bg-success);
+}

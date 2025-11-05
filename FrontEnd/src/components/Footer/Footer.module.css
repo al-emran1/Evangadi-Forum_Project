@@ -1,0 +1,200 @@
+/* Base Footer Styles - Light Theme (Original) */
+.evangadi-footer {
+  background-color: #3a4459;
+  color: #fff;
+  padding: 40px 20px;
+  transition: all 0.3s ease;
+}
+
+/* Social Icons - Light Theme */
+.evangadi-footer .social-icons a {
+  color: #fff;
+  transition: all 0.3s ease;
+}
+
+.evangadi-footer .social-icons a:hover {
+  color: #f0f0f0;
+  transform: translateY(-2px);
+}
+
+/* Links - Light Theme */
+.evangadi-footer .footer-link {
+  color: rgba(255, 255, 255, 0.9);
+  transition: all 0.3s ease;
+}
+
+.evangadi-footer .footer-link:hover {
+  color: #fff;
+  text-decoration: none;
+}
+
+/* Headings - Light Theme */
+.evangadi-footer .footer-heading {
+  color: #fff;
+  margin-bottom: 20px;
+  font-size: 1.2rem;
+}
+
+/* Dark Theme Overrides */
+.evangadi-footer.dark-theme {
+  background-color: var(--bg-secondary);
+  color: var(--text-primary);
+  border-top: 1px solid var(--border-color);
+}
+
+/* Social Icons - Dark Theme */
+.evangadi-footer.dark-theme .social-icons a {
+  color: var(--text-primary);
+}
+
+.evangadi-footer.dark-theme .social-icons a:hover {
+  color: var(--blue-main);
+}
+
+/* Links - Dark Theme */
+.evangadi-footer.dark-theme .footer-link {
+  color: var(--text-secondary);
+}
+
+.evangadi-footer.dark-theme .footer-link:hover {
+  color: var(--blue-main);
+}
+
+/* Headings - Dark Theme */
+.evangadi-footer.dark-theme .footer-heading {
+  color: var(--text-primary);
+}
+
+/* Container to center content and manage layout */
+.footer-container {
+  width: 90vw;
+  display: flex;
+  justify-content: space-between;
+  gap: 1.25rem;
+  margin: 0 auto;
+}
+
+/* Logo Styling */
+.footer-logo {
+  width: 150px;
+  height: auto;
+  margin-bottom: 15px;
+}
+
+/* Styles for each column */
+.footer-column {
+  flex: 1 1 30%;
+}
+
+/* Column Headings */
+.footer-heading {
+  font-size: 1.25rem;
+  margin: 0 auto 15px auto;
+  font-weight: 600;
+}
+
+/* Links Styling */
+.footer-link {
+  text-decoration: none;
+  display: block;
+  margin: 10px 0;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: #ffea;
+  transition: color 0.3s ease;
+}
+
+.footer-link:hover {
+  color: #ff6600;
+}
+
+/* Dark mode links */
+[data-theme="dark"] .footer-link {
+  color: var(--text-primary);
+}
+
+[data-theme="dark"] .footer-link:hover {
+  color: var(--primary-color);
+}
+
+/* Contact Column */
+.contact {
+  text-align: center; /* Center all items in this column */
+}
+
+.contact-item,
+.contact-item a {
+  color: #ffea; /* semi-transparent white */
+  display: block;
+  margin: 10px 0;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  text-decoration: none;
+  transition: color 0.3s ease; /* smooth hover */
+}
+
+/* Hover effect for links in contact column */
+.contact-item a:hover {
+  color: #ff6600; /* hover color */
+}
+
+/* Dark mode contact items */
+[data-theme="dark"] .contact-item,
+[data-theme="dark"] .contact-item a {
+  color: var(--text-primary);
+}
+
+[data-theme="dark"] .contact-item a:hover {
+  color: var(--primary-color);
+}
+
+/* Social Icons Styling */
+.social-icons a {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  color: #fff;
+  margin-right: 15px;
+  font-size: 1.2rem;
+  border: 1px solid white;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  transition: background-color 0.5s, color 0.3s ease;
+}
+
+.social-icons a:hover {
+  background-color: #ff6600;
+  color: #fff;
+}
+
+/* Dark mode social icons */
+[data-theme="dark"] .social-icons a {
+  color: var(--text-primary);
+  border-color: var(--text-primary);
+}
+
+[data-theme="dark"] .social-icons a:hover {
+  background-color: var(--primary-color);
+  color: var(--text-primary);
+}
+
+/* ---------------------------------- */
+/* RESPONSIVENESS (Mobile/Tablet) */
+/* ---------------------------------- */
+@media (max-width: 768px) {
+  .footer-container {
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center; /* Center all columns */
+  }
+
+  .footer-logo {
+    width: 110px;
+  }
+
+  .footer-column {
+    margin-bottom: 20px;
+  }
+}

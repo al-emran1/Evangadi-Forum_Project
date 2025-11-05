@@ -1,0 +1,182 @@
+.allContainer{
+  width:100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: var(--bg-color, url("../../../assets/Images/howitworkbg.jpg"));
+  background-repeat: no-repeat;
+  background-size: cover;
+  min-height: 100vh;
+  color: var(--text-color, #333);
+}
+
+.question__container {
+  width: 100%;
+  max-width: 800px;
+  margin: 20px auto;
+  /* padding: 10px; */
+
+}
+
+.question__header__title {
+  text-align: center;
+  font-size: 1.8rem;
+  margin-bottom: 20px;
+  color: var(--text-color, #333);
+}
+
+.questionContainer {
+  padding: 20px;
+  background-color: var(--container-bg, #f9f9f9);
+  border-radius: 10px;
+  border: 1px solid var(--border-color, #e0e0e0);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.questionListUl{
+  padding: 0 !important;
+}
+
+.questionTitle {
+  font-size: 1.6rem;
+  color: var(--text-color, #333);
+  margin-bottom: 15px;
+}
+
+.questionListUl {
+  list-style-type: none;
+  padding: 0;
+  padding-bottom: 0 !important;
+}
+
+.questionItem {
+  display: flex;
+  align-items: center;
+  padding: 10px 0;
+  border-bottom: 1px solid #ddd;
+}
+
+.questionItem:last-child {
+  border-bottom: none;
+}
+
+.icon {
+  margin-right: 15px;
+  font-size: 1.2rem;
+  color: var(--blue-main);
+}
+
+.highlight {
+  margin-top: 10px;
+  color: var(--blue-main);
+  font-weight: bold;
+}
+
+.buttonContainer {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 20px;
+}
+
+.question__button, .question__btn {
+  background-color: var(--blue-shade);
+  color: #fff;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.question__btn {
+  background-color: #ccc;
+}
+
+.question__button:hover, .question__btn:hover {
+  background-color: var(--blue-main);
+}
+
+.formGroup {
+  margin-bottom: 20px;
+  width: 100%;
+}
+
+.question__form input, .question__form textarea {
+  width: 100%;
+  padding: 15px;
+  margin: 0;
+  border: 1px solid var(--border-color, #ddd);
+  border-radius: 5px;
+  background-color: var(--input-bg, #fff);
+  color: var(--text-color, #333);
+  transition: all 0.3s ease;
+  font-family: inherit;
+}
+
+.question__form textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+.question__form input:hover, .question__form textarea:hover {
+  border-color: var(--blue-main, #1a73e8);
+  transform: translateY(-1px);
+  box-shadow: var(--box-shadow-hover);
+  transition: all 0.3s ease, box-shadow 0.3s ease;
+}
+
+.question__form input:focus, .question__form textarea:focus {
+  outline: none;
+  border-color: var(--blue-main, #1a73e8);
+  box-shadow: var(--box-shadow-focus);
+  transition: all 0.3s ease, box-shadow 0.3s ease;
+}
+/* Ensure variables have fallbacks to prevent NaN issues */
+:root {
+  --blue-main: #1a73e8;
+  --blue-shade: #0d5bbc;
+  --box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  --box-shadow-hover: 0 4px 8px rgba(0, 0, 0, 0.15);
+  --box-shadow-focus: 0 0 0 2px rgba(26, 115, 232, 0.2);
+  
+  /* Light theme (default) */
+  --bg-color: #f5f5f5;
+  --text-color: #333;
+  --container-bg: #fff;
+  --border-color: #ddd;
+  --input-bg: #fff;
+}
+
+/* Dark theme */
+[data-theme='dark'] {
+  --bg-color: #1a1a1a;
+  --text-color: #f0f0f0;
+  --container-bg: #2d2d2d;
+  --border-color: #444;
+  --input-bg: #333;
+  --box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+  --box-shadow-hover: 0 4px 8px rgba(0, 0, 0, 0.4);
+}
+
+/* Character counter and validation styles */
+.charCounter {
+  font-size: 12px;
+  color: var(--text-color, #666);
+  text-align: right;
+  margin-top: 5px;
+  font-weight: 500;
+}
+
+.warningText {
+  color: #ff6b6b;
+  font-weight: 600;
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.6;
+  }
+}
